@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="NEXUS Monitor — laboratório interativo de monitoramento de infraestrutura com ativos fictícios, alertas e incidentes simulados.">
+<title>NEXUS Monitor — Monitoramento de Infraestrutura</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div>
+      <h1>NEXUS <span>Monitor</span></h1>
+      <p>Laboratório de monitoramento de infraestrutura</p>
+    </div>
+  </div>
+  <div class="topo-acoes">
+    <div class="relogio" aria-label="Horário da simulação">
+      <small>Simulação</small>
+      <strong id="relogio">08:00</strong>
+    </div>
+    <button id="btn-pausar" class="btn btn-fantasma" aria-pressed="false">Pausar</button>
+    <button id="btn-tema" class="btn btn-fantasma" aria-pressed="false">Tema claro</button>
+  </div>
+</header>
+
+<main>
+  <section class="resumo" aria-label="Resumo da infraestrutura">
+    <article class="kpi">
+      <small>Status geral</small>
+      <strong id="kpi-status" class="status-ok">Operacional</strong>
+      <span id="kpi-status-detalhe">Todos os ativos respondendo</span>
+    </article>
+    <article class="kpi">
+      <small>Disponibilidade média</small>
+      <strong id="kpi-disponibilidade">99,9%</strong>
+      <span>últimas 24 h simuladas</span>
+    </article>
+    <article class="kpi">
+      <small>Alertas ativos</small>
+      <strong id="kpi-alertas">0</strong>
+      <span id="kpi-alertas-detalhe">nenhum alerta no momento</span>
+    </article>
+    <article class="kpi">
+      <small>Incidentes resolvidos</small>
+      <strong id="kpi-resolvidos">0/4</strong>
+      <span id="kpi-pontos">0 pontos de operação</span>
+    </article>
+  </section>
+
+  <section class="painel" aria-labelledby="titulo-ativos">
+    <div class="painel-cabecalho">
+      <div>
+        <h2 id="titulo-ativos">Ativos monitorados</h2>
+        <p>Servidores, site, rede e banco de dados fictícios. Toque em um ativo para ver os detalhes.</p>
+      </div>
+      <span class="ao-vivo"><i aria-hidden="true"></i> atualizando</span>
+    </div>
+    <div id="grade-ativos" class="grade-ativos"></div>
+  </section>
+
+  <div class="colunas">
+    <section class="painel" aria-labelledby="titulo-alertas">
+      <div class="painel-cabecalho">
+        <div>
+          <h2 id="titulo-alertas">Alertas</h2>
+          <p>Eventos gerados pelos limites de cada métrica.</p>
+        </div>
+        <label class="filtro">
+          <span class="sr-only">Filtrar alertas por gravidade</span>
+          <select id="filtro-alertas">
+            <option value="todos">Todas as gravidades</option>
+            <option value="critico">Críticos</option>
+            <option value="alto">Altos</option>
+            <option value="medio">Médios</option>
+          </select>
+        </label>
+      </div>
+      <ul id="lista-alertas" class="lista-alertas"></ul>
+      <p id="alertas-vazio" class="vazio">Nenhum alerta ativo. A infraestrutura está estável.</p>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-cenarios">
+      <div class="painel-cabecalho">
+        <div>
+          <h2 id="titulo-cenarios">Cenários de incidente</h2>
+          <p>Dispare um incidente, leia os sinais e escolha a primeira ação.</p>
+        </div>
+      </div>
+      <div id="grade-cenarios" class="grade-cenarios"></div>
+      <div id="decisao" class="decisao" hidden>
+        <p class="decisao-rotulo">Decisão do operador</p>
+        <h3 id="decisao-titulo"></h3>
+        <p id="decisao-contexto"></p>
+        <div id="decisao-opcoes" class="decisao-opcoes"></div>
+        <p id="decisao-feedback" class="decisao-feedback" role="status" hidden></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="painel" aria-labelledby="titulo-detalhe">
+    <div class="painel-cabecalho">
+      <div>
+        <h2 id="titulo-detalhe">Detalhe do ativo</h2>
+        <p id="detalhe-subtitulo">Selecione um ativo acima para acompanhar o histórico.</p>
+      </div>
+    </div>
+    <div id="detalhe" class="detalhe"></div>
+  </section>
+
+  <section class="painel como-funciona" aria-labelledby="titulo-como">
+    <h2 id="titulo-como">Como este laboratório funciona</h2>
+    <div class="passos">
+      <article><strong>1. Coleta simulada</strong><p>A cada ciclo, CPU, memória, disco e latência variam dentro de faixas realistas para cada tipo de ativo.</p></article>
+      <article><strong>2. Limites e alertas</strong><p>Quando uma métrica cruza o limite de atenção ou o crítico, um alerta é gerado com gravidade e horário.</p></article>
+      <article><strong>3. Decisão</strong><p>Nos incidentes, você escolhe a primeira ação. A resposta certa estabiliza o ativo e soma pontos de operação.</p></article>
+    </div>
+    <p class="nota">Todos os ativos e valores são fictícios, gerados no navegador. Nenhum dado real é coletado.</p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Isabelly Santos</strong> · Técnica em Redes de Computadores · Fundadora do TIABC Vagas</p>
+  <nav aria-label="Links da autora">
+    <a href="https://www.linkedin.com/in/isabellysvantos" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/isabellyyvitoria" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

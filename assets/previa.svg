@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0b1220"/>
+  <g fill="#22c3d6">
+    <rect x="90" y="150" width="26" height="60" rx="8" opacity="0.55"/>
+    <rect x="128" y="110" width="26" height="100" rx="8" opacity="0.8"/>
+    <rect x="166" y="70" width="26" height="140" rx="8"/>
+  </g>
+  <text x="90" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="84" font-weight="700" fill="#e8eef7">NEXUS <tspan fill="#22c3d6">Monitor</tspan></text>
+  <text x="92" y="360" font-family="Segoe UI, Arial, sans-serif" font-size="34" fill="#9db0c9">Laboratório interativo de monitoramento de infraestrutura</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#e8eef7">
+    <rect x="90" y="430" width="300" height="64" rx="32" fill="#121c2e" stroke="#24334f"/>
+    <circle cx="126" cy="462" r="10" fill="#2fbf71"/>
+    <text x="150" y="472">Ativos e métricas</text>
+    <rect x="420" y="430" width="300" height="64" rx="32" fill="#121c2e" stroke="#24334f"/>
+    <circle cx="456" cy="462" r="10" fill="#f5a623"/>
+    <text x="480" y="472">Alertas por limite</text>
+    <rect x="750" y="430" width="360" height="64" rx="32" fill="#121c2e" stroke="#24334f"/>
+    <circle cx="786" cy="462" r="10" fill="#ef5350"/>
+    <text x="810" y="472">Incidentes e decisões</text>
+  </g>
+  <text x="92" y="570" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#9db0c9">Isabelly Santos · Técnica em Redes de Computadores</text>
+</svg>
