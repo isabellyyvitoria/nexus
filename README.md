@@ -1,118 +1,104 @@
 # NEXUS Monitor
 
-![Prévia do NEXUS Monitor](assets/previa.svg)
-
-Laboratório interativo de monitoramento de infraestrutura, com servidores, site, rede e banco de dados fictícios, indicadores de desempenho, alertas por limite e incidentes simulados com decisões do operador.
-
-O NEXUS Monitor é um projeto independente de portfólio, criado para praticar conceitos de monitoramento, disponibilidade e resposta a incidentes sem depender de um ambiente real.
-
-## Demonstração
-
-**[▶ Acessar o NEXUS Monitor](https://isabellyyvitoria.github.io/nexus/)**
+Laboratório interativo de monitoramento de infraestrutura, desenvolvido para simular o acompanhamento de ativos de TI, identificação de alertas e tomada de decisões diante de incidentes operacionais.
 
 ## 01. Sobre o projeto
 
-Quem trabalha com infraestrutura precisa enxergar o ambiente antes que o problema chegue ao usuário: um disco enchendo, a latência subindo, um banco sobrecarregado. Ferramentas profissionais de monitoramento fazem isso coletando métricas, comparando com limites e gerando alertas.
+O NEXUS Monitor é uma aplicação que simula um ambiente de monitoramento inspirado em ferramentas utilizadas na administração de infraestrutura, como Zabbix e Grafana.
 
-Este projeto reproduz esse ciclo em escala de laboratório: seis ativos fictícios geram métricas a cada ciclo, os limites geram alertas com gravidade e horário, e quatro cenários de incidente pedem uma decisão de primeira ação, com explicação do porquê.
+A proposta é proporcionar uma experiência prática de acompanhamento de recursos e disponibilidade, permitindo observar alterações nas métricas, identificar situações que exigem atenção e compreender como diferentes incidentes podem afetar uma infraestrutura.
 
-Ele fecha uma sequência de projetos de operação de TI:
-
-- **Monte sua rede** — configura a infraestrutura.
-- **Ping** — diagnostica a conectividade.
-- **Você é o Suporte?** — atende aos chamados.
-- **NEXUS Monitor** — acompanha a infraestrutura funcionando.
+O laboratório reúne servidores, site, rede e banco de dados fictícios em um painel centralizado.
 
 ## 02. Funcionalidades
 
-- **Seis ativos monitorados**: Servidor Web, Servidor de Arquivos, Banco de Dados, Firewall, Site Institucional e Link de Internet.
-- **Métricas por ativo**: CPU, memória, disco e latência, com barras coloridas conforme o limite.
-- **Disponibilidade**: calculada sobre uma janela simulada de 24 horas, caindo enquanto o ativo está em estado crítico.
-- **Alertas por limite**: gerados automaticamente quando uma métrica cruza o limite de atenção ou o crítico, sem duplicar enquanto o problema continua, e removidos quando a métrica volta ao normal.
-- **Filtro de alertas** por gravidade: críticos, altos e médios.
-- **Quatro cenários de incidente**: disco enchendo, latência alta no link, banco sobrecarregado e site fora do ar.
-- **Decisões interativas**: cada incidente tem três opções de primeira ação, com explicação para cada escolha; acertar de primeira vale mais pontos.
-- **Detalhe do ativo**: histórico gráfico de CPU, memória e disco, com a linha do limite crítico.
-- **Simulação controlável**: relógio próprio, botão de pausar/retomar e tema claro/escuro.
-- **Responsivo**: grade adaptada para celular, alvos de toque de no mínimo 44 px e suporte a `prefers-reduced-motion`.
+- **Painel geral:** visualização do estado operacional da infraestrutura.
+- **Ativos monitorados:** acompanhamento individual de servidores, site, rede e banco de dados.
+- **Métricas de desempenho:** CPU, memória, disco, latência e disponibilidade.
+- **Atualização simulada:** variação periódica dos indicadores durante a execução.
+- **Sistema de alertas:** identificação de eventos conforme limites definidos para as métricas.
+- **Filtros de alertas:** organização dos eventos por gravidade.
+- **Cenários de incidentes:** simulação de situações que afetam a infraestrutura.
+- **Tomada de decisão:** escolha de ações diante dos incidentes apresentados.
+- **Pontuação operacional:** contabilização dos incidentes resolvidos e das decisões tomadas.
+- **Histórico dos ativos:** acompanhamento de informações e variações das métricas.
+- **Controles de interface:** pausa da simulação e alternância de tema.
 
 ## 03. Como funciona
 
-A cada ciclo de coleta (2 segundos), cada métrica anda em direção ao seu valor base com um ruído controlado, imitando a variação natural de um ambiente real. Quando um incidente é disparado, as métricas do ativo passam a ser puxadas para os valores do cenário — por exemplo, disco em 94% no servidor de arquivos — até o operador escolher a ação correta. Depois da resolução, o ativo volta gradualmente ao normal, como aconteceria após a correção.
+O laboratório utiliza três etapas principais:
 
-Limites usados no laboratório:
+### 1. Coleta simulada
 
-| Métrica | Atenção | Crítico |
-| --- | --- | --- |
-| CPU | 75% | 90% |
-| Memória | 80% | 92% |
-| Disco | 80% | 90% |
-| Latência | 120 ms | 300 ms |
+As métricas dos ativos variam a cada ciclo, representando mudanças nas condições operacionais da infraestrutura.
 
-O status de cada ativo é o pior nível entre as suas métricas, e o status geral do painel é o pior status entre os ativos.
+### 2. Identificação de alertas
 
-## 04. Arquitetura
+Os valores são comparados com limites de atenção e níveis críticos. Quando uma condição é identificada, o sistema gera um alerta com informações sobre o evento e sua gravidade.
 
-O projeto é uma aplicação estática, sem dependências e sem etapa de build, pronta para o GitHub Pages:
+### 3. Tratamento de incidentes
 
-| Arquivo | Responsabilidade |
-| --- | --- |
-| `index.html` | Estrutura e conteúdo da interface |
-| `style.css` | Identidade visual, temas claro/escuro e responsividade |
-| `script.js` | Núcleo de regras (`NexusCore`) e interface |
-| `assets/previa.svg` | Faixa de apresentação do projeto |
-| `tests/nexus.test.mjs` | Testes automatizados do núcleo de regras |
-| `README.md` | Documentação do projeto |
+O usuário pode iniciar cenários específicos, analisar os sinais apresentados e escolher uma primeira ação para responder ao incidente.
 
-A lógica pura — limites, status, disponibilidade, coleta simulada, geração e limpeza de alertas e pontuação das decisões — fica isolada em `NexusCore`, sem depender do navegador. A interface apenas desenha o estado e escuta os cliques. Essa separação permite testar as regras diretamente com Node.js, sem simular a página.
+As decisões influenciam o resultado da simulação e a pontuação operacional.
+
+## 04. Conceitos aplicados
+
+### Infraestrutura de TI
+
+- Monitoramento de servidores e serviços.
+- Disponibilidade de ativos.
+- Acompanhamento de recursos computacionais.
+- Identificação de falhas e degradação de desempenho.
+
+### Redes de Computadores
+
+- Latência.
+- Disponibilidade de conectividade.
+- Identificação de condições anormais.
+
+### Monitoramento e Operação
+
+- Definição de limites para métricas.
+- Classificação de alertas.
+- Priorização de incidentes.
+- Tomada de decisão operacional.
 
 ## 05. Tecnologias utilizadas
 
-| Tecnologia | Aplicação |
-| --- | --- |
-| HTML5 | Estrutura semântica da interface |
-| CSS3 | Identidade visual própria, temas e responsividade |
-| JavaScript | Simulação de coleta, alertas, incidentes e gráficos em SVG |
-| Node.js | Execução dos testes automatizados |
-| Git / GitHub | Controle de versão e organização do código |
+- **HTML5** — estrutura da aplicação.
+- **CSS3** — identidade visual e apresentação da interface.
+- **JavaScript** — simulação de métricas, regras de alerta, cenários e interações.
+- **Git e GitHub** — controle de versão e organização do projeto.
+- **GitHub Pages** — publicação da aplicação.
 
-Os gráficos são desenhados em SVG gerado pelo próprio JavaScript, sem biblioteca externa.
+## 06. Natureza da simulação
 
-## 06. Testes
+O NEXUS Monitor é um laboratório educacional.
 
-Os testes automatizados cobrem o núcleo de regras e foram executados com sucesso:
+Todos os ativos, indicadores, alertas e incidentes são fictícios e gerados no navegador. A aplicação não realiza monitoramento de servidores reais, não coleta métricas de infraestrutura externa e não substitui ferramentas de monitoramento utilizadas em ambientes de produção.
 
-```
-node tests/nexus.test.mjs
-12 verificações aprovadas.
-```
+## 07. Objetivo
 
-Entre os cenários verificados: limites de atenção e crítico, status pelo pior nível, cálculo de disponibilidade, métricas sempre dentro da faixa física, ativo saudável sem alertas, incidente gerando alerta crítico e derrubando a disponibilidade, alerta sem duplicação, limpeza de alerta ao normalizar, retorno do ativo à base após a resolução e pontuação das decisões por tentativa.
+Aplicar conceitos de monitoramento de infraestrutura em uma experiência interativa, aproximando o usuário de atividades relacionadas à observabilidade, identificação de alertas e resposta a incidentes.
 
-## 07. Limitações
-
-- Todos os ativos e valores são fictícios, gerados no navegador. Nenhum dado real é coletado e não há integração com servidores, agentes ou APIs.
-- A coleta é uma simulação com ruído controlado; ela imita o comportamento de um ambiente, mas não reproduz padrões reais de carga.
-- Os limites são valores de laboratório, escolhidos para fins de estudo. Em um ambiente real, limites dependem do serviço, do horário e do histórico de cada ativo.
-- Não há persistência: ao recarregar a página, a simulação recomeça.
-- O projeto não substitui ferramentas profissionais de monitoramento nem deve ser usado para acompanhar infraestrutura real.
+O projeto também busca demonstrar como o acompanhamento contínuo de indicadores pode contribuir para a identificação antecipada de problemas operacionais.
 
 ## 08. Minha participação
 
-O projeto foi desenvolvido a partir da minha formação técnica em Redes de Computadores e da experiência de acompanhar infraestrutura em laboratório, com conceitos de monitoramento, disponibilidade e resposta a incidentes.
+O projeto foi desenvolvido como parte de uma coleção independente de aplicações voltadas à prática de conhecimentos em tecnologia.
 
-Minha participação envolveu a definição dos ativos e das métricas, os limites de alerta, os cenários de incidente e as decisões esperadas de um operador, além da identidade visual e da experiência de utilização.
+Sua proposta complementa outros projetos do portfólio, demonstrando diferentes etapas da operação de TI: configuração de infraestrutura, diagnóstico de conectividade, atendimento de chamados e monitoramento de ativos.
 
-## 09. Sobre a desenvolvedora
+## 09. Demonstração
+
+**[▶ Acessar o NEXUS Monitor](https://isabellyyvitoria.github.io/nexus/)**
+
+## 10. Desenvolvedora
 
 **Isabelly Santos**
 
 Técnica em Redes de Computadores e fundadora do TIABC Vagas, com interesse em infraestrutura, Segurança da Informação, Cloud Computing e Ciência de Dados.
-
-## 10. Acesso ao projeto
-
-- Repositório: https://github.com/isabellyyvitoria/nexus
-- Demonstração: https://isabellyyvitoria.github.io/nexus/
 
 ---
 
